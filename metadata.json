@@ -1,0 +1,6 @@
+{
+  "name": "build2host.in",
+  "description": "Independent digital studio for business websites and practical workflow automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

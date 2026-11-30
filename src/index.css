@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --plum: #432444;
+  --violet: #683783;
+  --purple: #813E96;
+  --magenta: #8A2B82;
+  --mauve: #B064A2;
+  --rose: #B44D83;
+  --dusty-pink: #C06274;
+  --peach: #D48168;
+  --cream: #ECD0AA;
+  --sage: #9BB19B;
+  --cyan: #07B1F3;
+  --yellow: #EBD109;
+  --lime: #68BA45;
+  --white: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #432444;
+    color: #432444;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid #EBD109;
+    outline-offset: 2px;
+  }
+}
+
+.hard-offset {
+  box-shadow: 5px 5px 0px 0px #432444;
+}
+
+.hard-offset-sm {
+  box-shadow: 3px 3px 0px 0px #432444;
+}
+
+.hard-offset-yellow {
+  box-shadow: 5px 5px 0px 0px #EBD109;
+}
+
+.hard-offset-cream {
+  box-shadow: 5px 5px 0px 0px #ECD0AA;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-rise {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel > div {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .faq-panel {
+    transition: none;
+  }
+}
